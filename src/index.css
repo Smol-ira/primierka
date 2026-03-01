@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-tg-bg: #ffffff;
+  --color-tg-secondary-bg: #efeff3;
+  --color-tg-text: #000000;
+  --color-tg-hint: #8e8e93;
+  --color-tg-link: #2481cc;
+  --color-tg-button: #2481cc;
+  --color-tg-button-text: #ffffff;
+}
+
+@layer base {
+  body {
+    @apply bg-tg-bg text-tg-text font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.tg-card {
+  @apply bg-white rounded-2xl shadow-sm border border-black/5 overflow-hidden;
+}
+
+.tg-button {
+  @apply w-full py-4 px-6 rounded-2xl font-semibold text-center transition-all active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100;
+}
+
+.tg-button-primary {
+  @apply bg-tg-button text-tg-button-text;
+}
+
+.tg-button-secondary {
+  @apply bg-tg-secondary-bg text-tg-link;
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
